@@ -1,0 +1,175 @@
+<Window x:Class="KinectAirMouse.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Arco · Kinect Air Mouse Final 1 — rastreamento por indicador e contato"
+        Width="1220" Height="840"
+        Background="#0C0D0E"
+        Foreground="#ECECEA"
+        FontFamily="Segoe UI"
+        Closing="Window_Closing"
+        KeyDown="Window_KeyDown">
+    <Grid Margin="16">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="1.45*" />
+            <ColumnDefinition Width="1*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.ColumnSpan="2" Margin="0,0,0,12">
+            <TextBlock FontSize="22" FontWeight="SemiBold">Arco</TextBlock>
+            <TextBlock Opacity="0.7" Margin="0,4,0,0"
+                       Text="Kinect v1 · IA de landmarks RGB + profundidade para Z/toque + skeleton como contexto" />
+        </StackPanel>
+
+        <Border Grid.Row="1" Grid.Column="0"
+                Background="#141618" CornerRadius="8" Margin="0,0,12,0">
+            <Grid>
+                <Image x:Name="ColorImage" Stretch="Uniform" />
+                <Canvas x:Name="Overlay" IsHitTestVisible="False">
+                    <Ellipse x:Name="HandMark"
+                             Width="22" Height="22"
+                             Stroke="#D4D6D1" StrokeThickness="2"
+                             Visibility="Collapsed" />
+                    <Ellipse x:Name="IndexTipMark"
+                             Width="26" Height="26"
+                             Stroke="#FFB941" StrokeThickness="2.5"
+                             Fill="#20FFB941"
+                             Visibility="Collapsed" />
+                </Canvas>
+                <Border HorizontalAlignment="Left" VerticalAlignment="Top"
+                        Background="#0B0C0D" Opacity="0.82" CornerRadius="5"
+                        Margin="10" Padding="8,4">
+                    <TextBlock Text="CÂMERA KINECT • 640×480" FontSize="11" />
+                </Border>
+            </Grid>
+        </Border>
+
+        <ScrollViewer Grid.Row="1" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <Border Background="#141618" CornerRadius="8" Padding="10" Margin="0,0,0,10">
+                <StackPanel>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="130" />
+                        </Grid.ColumnDefinitions>
+                        <Image x:Name="DepthImage" Height="175" Stretch="Uniform" Grid.Column="0" />
+                        <Canvas x:Name="DepthOverlay" IsHitTestVisible="False" Grid.Column="0">
+                            <Rectangle x:Name="DepthRoi"
+                                       Width="104" Height="104"
+                                       Stroke="#D4D6D1" StrokeThickness="1.5"
+                                       StrokeDashArray="4,3"
+                                       Visibility="Collapsed" />
+                        </Canvas>
+                        <StackPanel Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="MaskTitleText" Text="LANDMARKS / MÁSCARA" FontSize="11" Opacity="0.6" />
+                            <Border Background="#0B0C0D" CornerRadius="5" Margin="0,4,0,0">
+                                <Image x:Name="HandMaskImage" Height="130" Stretch="Uniform" />
+                            </Border>
+                            <TextBlock Margin="0,5,0,0" FontSize="10" Opacity="0.6"
+                                       Text="IA: pontos brancos + conexões&#10;Depth: componente aceito&#10;Preto = sem dados" />
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock HorizontalAlignment="Left" Margin="4,4,0,0" Opacity="0.6"
+                               Text="DEPTH • 320×240 • diagnóstico de profundidade auxiliar" FontSize="11" />
+                </StackPanel>
+            </Border>
+
+            <TextBlock x:Name="StatusText" Text="Procurando Kinect…" TextWrapping="Wrap" />
+            <TextBlock x:Name="GestureText" Margin="0,8,0,0" Opacity="0.82"
+                       Text="Mão: —" TextWrapping="Wrap" />
+
+            <CheckBox x:Name="ControlMouse"
+                      Content="ATIVAR controle do mouse"
+                      Margin="0,14,0,0"
+                      Foreground="#ECECEA"
+                      IsChecked="False" />
+
+            <CheckBox x:Name="UseAiBox"
+                      Content="Usar IA de mão MediaPipe (recomendado)"
+                      Margin="0,8,0,0"
+                      Foreground="#ECECEA"
+                      IsChecked="True"
+                      Click="UseAiBox_Click" />
+            <CheckBox x:Name="SwapAiHandsBox"
+                      Content="Corrigir lados para câmera RGB não espelhada"
+                      Margin="0,5,0,0"
+                      Foreground="#ECECEA"
+                      IsChecked="True"
+                      Click="SwapAiHandsBox_Click" />
+            <CheckBox x:Name="InvertCursorXBox"
+                      Content="Inverter eixo horizontal do cursor"
+                      Margin="0,5,0,0"
+                      Foreground="#ECECEA"
+                      IsChecked="True" />
+            <TextBlock x:Name="AiSetupText" Margin="0,5,0,0" FontSize="11" Opacity="0.78"
+                       Text="IA: procurando ambiente Python…" TextWrapping="Wrap" />
+            <TextBlock x:Name="PerformanceText" Margin="0,4,0,0" FontSize="10" Opacity="0.70"
+                       Text="Desempenho: aguardando frames…" TextWrapping="Wrap" />
+
+            <Border Background="#0F1112" BorderBrush="#2A3035" BorderThickness="1" CornerRadius="7" Padding="10" Margin="0,10,0,0">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="Calibração da tela / protótipo de toque" />
+                    <TextBlock x:Name="CalibrationStatusText" Margin="0,4,0,7" FontSize="11" Opacity="0.82" TextWrapping="Wrap"
+                               Text="Sem calibração. Faça a calibração de 9 pontos com a TV espelhando a tela do notebook." />
+                    <StackPanel Orientation="Horizontal">
+                        <Button x:Name="CalibrateScreenButton" Content="Calibrar 9 pontos" Padding="10,6" Margin="0,0,8,0" Click="CalibrateScreen_Click" />
+                        <Button x:Name="ClearCalibrationButton" Content="Limpar" Padding="10,6" Click="ClearCalibration_Click" />
+                    </StackPanel>
+                    <TextBlock x:Name="PointerStatusText" Margin="0,7,0,0" FontSize="11" Opacity="0.78" TextWrapping="Wrap"
+                               Text="Ponteiro: aguardando a ponta do indicador." />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" Margin="0,12,0,0" VerticalAlignment="Center">
+                <TextBlock Text="Mão alvo:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="HandModeBox" Width="190" Height="28"
+                          SelectedIndex="0" SelectionChanged="HandModeBox_SelectionChanged"
+                          Background="#202326" Foreground="#ECECEA">
+                    <ComboBoxItem Content="Direita (fixa)" />
+                    <ComboBoxItem Content="Esquerda (fixa)" />
+                    <ComboBoxItem Content="Automático (com trava)" />
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Orientation="Horizontal" Margin="0,10,0,0" VerticalAlignment="Center">
+                <TextBlock Text="Modo de clique:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <ComboBox x:Name="ClickModeBox" Width="280" Height="28"
+                          SelectedIndex="0" SelectionChanged="ClickModeBox_SelectionChanged"
+                          Background="#202326" Foreground="#ECECEA">
+                    <ComboBoxItem Content="Contato: 2 dedos = esquerdo; 3 = direito" />
+                    <ComboBoxItem Content="Air Tap: indicador/V + avanço" />
+                    <ComboBoxItem Content="Ambos: contato + Air Tap" />
+                </ComboBox>
+            </StackPanel>
+
+            <CheckBox x:Name="SeatedBox"
+                      Content="Seated skeleton"
+                      Margin="0,8,0,0"
+                      Foreground="#ECECEA"
+                      IsChecked="True"
+                      Click="SeatedBox_Click" />
+
+            <TextBlock Margin="0,12,0,0" Opacity="0.65" TextWrapping="Wrap"
+                       Text="Final 1 experimental: o cursor prioriza a ponta do indicador, mesmo quando outros dedos estão parcialmente ocultos. Contato entre indicador+médio = clique esquerdo; três pontas agrupadas = clique direito. Air Tap pode ser selecionado no modo de clique." />
+
+            <Border Background="#0F1112" CornerRadius="8" Padding="10" Margin="0,12,0,0">
+                <StackPanel>
+                    <TextBlock FontWeight="SemiBold" Text="Gestos atuais" />
+                    <TextBlock Margin="0,6,0,0" Opacity="0.72"
+                               Text="Ponta do indicador → ponteiro calibrado, sem exigir classificação perfeita dos outros dedos&#10;Indicador + médio próximos → clique esquerdo&#10;Indicador + médio + anelar agrupados → clique direito&#10;Air Tap permanece disponível como modo alternativo" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+        </ScrollViewer>
+
+        <TextBlock Grid.Row="2" Grid.ColumnSpan="2"
+                   Margin="0,12,0,0"
+                   Opacity="0.55" FontSize="12"
+                   Text="Final 1 experimental: use a TV em Duplicar (Win+P), calibre os 9 pontos e teste os cliques simulados. Enter captura quando a ponta do indicador estiver estável; R reinicia e Esc cancela. O controle do mouse deve iniciar desligado." />
+    </Grid>
+</Window>

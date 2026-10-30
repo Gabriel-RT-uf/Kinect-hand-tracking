@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.WindowsDesktop">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>KinectAirMouse</RootNamespace>
+    <AssemblyName>KinectAirMouse</AssemblyName>
+    <PlatformTarget>x86</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <DebugType>full</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <KinectSdkPath Condition="'$(KinectSdkPath)' == '' and '$(KINECTSDK10_DIR)' != ''">$(KINECTSDK10_DIR)</KinectSdkPath>
+    <KinectSdkPath Condition="'$(KinectSdkPath)' == ''">C:\Program Files\Microsoft SDKs\Kinect\v1.8\</KinectSdkPath>
+    <Platforms>AnyCPU;x86</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="..\..\tools\ai\hand_landmark_server.py" Link="tools\ai\hand_landmark_server.py" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\tools\ai\requirements.txt" Link="tools\ai\requirements.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\tools\ai\install-ai.bat" Link="tools\ai\install-ai.bat" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Kinect">
+      <HintPath>$(KinectSdkPath)Assemblies\Microsoft.Kinect.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

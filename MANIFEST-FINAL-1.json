@@ -1,0 +1,181 @@
+{
+  "project": "Arco - Kinect Air Mouse",
+  "version": "Final 1 experimental",
+  "assembled_from": [
+    "kinect-air-mouse-v16.2.zip",
+    "ARCO-V17-ARQUIVOS-PARA-SUBSTITUIR.zip",
+    "ARCO-FINAL-1-ARQUIVOS-PARA-SUBSTITUIR.zip"
+  ],
+  "status": "bug fixing, optimization and validation; not declared stable",
+  "python_virtual_environment_included": false,
+  "static_validation": {
+    "python_ast": true,
+    "xaml_xml_parse": true,
+    "expected_project_files_present": true
+  },
+  "visual_studio_rebuild_verified": false,
+  "physical_kinect_test_verified": false,
+  "notes": "Complete project source. Review DOCUMENTO-MESTRE-ARCO.md and LEIA-ME.md before modifying. Do not interpret static validation as compilation or physical testing.",
+  "files": [
+    {
+      "path": "DIAGNOSTICO-ARCO.bat",
+      "bytes": 2205,
+      "sha256": "5d546f7d63f827923bb8cb11072852080c58f2865e0f00f102a166bb1033a2be"
+    },
+    {
+      "path": "DOCUMENTO-MESTRE-ARCO.md",
+      "bytes": 20498,
+      "sha256": "32bbc8dc68f90608c868aea9638eb12fa0c96612a11342f0dd9c8f5d4584f10e"
+    },
+    {
+      "path": "DOCUMENTO-MESTRE-ARCO.txt",
+      "bytes": 20498,
+      "sha256": "32bbc8dc68f90608c868aea9638eb12fa0c96612a11342f0dd9c8f5d4584f10e"
+    },
+    {
+      "path": "INSTALAR-IA.bat",
+      "bytes": 1426,
+      "sha256": "cbb316ab7bf4fe0d66ad9dcb0533dc4e7734ee78850e393b325234e60467e306"
+    },
+    {
+      "path": "INSTALAR-IA.cmd",
+      "bytes": 107,
+      "sha256": "9d6589a8c76fcbe3db55077862e30dc3afca781d4ca2bff4faf0354f63be85f4"
+    },
+    {
+      "path": "LEIA-ME.md",
+      "bytes": 2612,
+      "sha256": "2b743c6e556cdda31995b26c146c820497d52d1e56663110407a1c0edcad5967"
+    },
+    {
+      "path": "VALIDACAO-FINAL-1.txt",
+      "bytes": 1407,
+      "sha256": "d02faf1c3d7c91ee73485ad2733e0ec5199a5a70fe933d1ad21d9258cc850645"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/AiDepthSnapshot.cs",
+      "bytes": 1744,
+      "sha256": "0c476da239588ddb6ba318662d8ec85da8584319298d6238c1b57862a6037a87"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/App.xaml",
+      "bytes": 277,
+      "sha256": "202cded20e5d0a106f3672efce94d491b7afa8e421805ec983c08f50747fa5e0"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/App.xaml.cs",
+      "bytes": 107,
+      "sha256": "f0e187968cc30b57e3efc2f99d66dc132311847ca31ea20ed0883700019598be"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/DepthTemporalBuffer.cs",
+      "bytes": 4597,
+      "sha256": "aaa3b3a5500fff90c0acd416fb3edb5a5078efef80833656c6f05fde95df7e86"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/FingerDetector.Arm.cs",
+      "bytes": 22183,
+      "sha256": "c9dddf01aa889101d98df9c4cb25bd75c34e905ff4200186d8792c4ae0543993"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/FingerDetector.cs",
+      "bytes": 61252,
+      "sha256": "cf586225ba80dda6d235dab6580e3863c7c2a617b40d59d0ff15040b9e0da284"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/HandLandmarkClient.cs",
+      "bytes": 23892,
+      "sha256": "574d90bdc70d55a1f629df687edd9e52952559e6a819e4ab9711f93d00b111cf"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/HandLandmarkMath.cs",
+      "bytes": 11950,
+      "sha256": "45442359084cf2531bbe4cc7107c983f340472bcfebe317390c340022fcd43c4"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/HandTrackState.cs",
+      "bytes": 8602,
+      "sha256": "5560d0fd0dfa237711c3d8d0fbad3e2be378200b0fe4d1368509726bd2eed9f1"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/KinectAirMouse.csproj",
+      "bytes": 1384,
+      "sha256": "4494a793bbe5cd3b984ce8426233494272146b16400a3ced30336a0ff6804a30"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/MainWindow.xaml",
+      "bytes": 10260,
+      "sha256": "1274d05c5925840e1b2f2fd7524569c0bf7376af460607d57e13ea9f9f201916"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/MainWindow.xaml.cs",
+      "bytes": 117935,
+      "sha256": "72b1a5ac2b8000d2bf9c99a7f3582d76becac355bad91d1d17daa306bbb12d43"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/MouseController.cs",
+      "bytes": 1867,
+      "sha256": "6ed8c4deb67db883112352e3cf4d84b6f053e8187ceb737deadde49b10d3a0b0"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/OneEuroFilter.cs",
+      "bytes": 2605,
+      "sha256": "502d6c8d0c1b7d7aeb53c6f42420b036d9d6ec1360333d6936373dc3ef977089"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/ScreenCalibrationModel.cs",
+      "bytes": 10436,
+      "sha256": "e82737bfb1a759265bc8a1474920a1e234511d7fed8ba8195d99313a64846f97"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse/ScreenCalibrationWindow.cs",
+      "bytes": 18634,
+      "sha256": "c9e1032a3ab8cd8ea7406b5bef9685b1b39ab061ad5d58bbc0d32b121e508369"
+    },
+    {
+      "path": "kinect-src/KinectAirMouse.sln",
+      "bytes": 1004,
+      "sha256": "762acfed640fcf6305099bcde88f2fddfa21f2cffac56d1da2073326d93243c8"
+    },
+    {
+      "path": "tools/ai/hand_landmark_server.py",
+      "bytes": 15959,
+      "sha256": "f554919fa75410f10f7dee40f5c33e09227b2258577c2a67282bcecc94a3dd90"
+    },
+    {
+      "path": "tools/ai/install-ai.bat",
+      "bytes": 4731,
+      "sha256": "fbce5e877fa11584b4b3c237e0c040861508654d7ea215b126a050909b0b20bd"
+    },
+    {
+      "path": "tools/ai/requirements.txt",
+      "bytes": 62,
+      "sha256": "2b506af4787a69650e3ee0c2f9a117868e8169307b2e62304f29aa39e6c0e599"
+    },
+    {
+      "path": "tools/arm.py",
+      "bytes": 5268,
+      "sha256": "c937d0356e9180023a059091407a56888db6cdc82c0d370b5202c340d6d7af91"
+    },
+    {
+      "path": "tools/arm2.py",
+      "bytes": 6211,
+      "sha256": "bbdc311ae62455bd70717a1e0c15554dfe64295fa8f69ddee359778252fe7514"
+    },
+    {
+      "path": "tools/arm3.py",
+      "bytes": 1967,
+      "sha256": "05102ba53e2a9cfc876645a533dd84b60a47afcd44f38f0b19122459c69b9020"
+    },
+    {
+      "path": "tools/hand.py",
+      "bytes": 2361,
+      "sha256": "6417fc515a11c83fdc599deda0862d4b04b9a161c83db872de90d02068df36b3"
+    },
+    {
+      "path": "tools/sweep.py",
+      "bytes": 3473,
+      "sha256": "4a01927877df61bd840853713de29c3c69d17a732cd475f9305c3cdec68b9f77"
+    }
+  ]
+}

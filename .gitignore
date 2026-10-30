@@ -1,0 +1,27 @@
+﻿# Visual Studio
+.vs/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.cache
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+# Logs
+*.log
+*.tmp
+*.temp
+# Segredos
+.env
+.env.*
+!.env.example
+secrets/
+credentials/
+# Sistema
+Thumbs.db
+.DS_Store
+Desktop.ini

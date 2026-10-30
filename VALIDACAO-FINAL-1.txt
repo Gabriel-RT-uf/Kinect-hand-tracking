@@ -1,0 +1,24 @@
+ARCO — FINAL 1 EXPERIMENTAL
+RELATÓRIO DE VALIDAÇÃO E PENDÊNCIAS
+
+O QUE ESTA ENTREGA CONTÉM
+- Projeto-fonte completo da linha v16.2.
+- Atualizações do patch v17 (worker assíncrono de recortes, source_frame_id e métricas).
+- Atualizações Final 1 (prioridade da ponta do indicador e clique por contato).
+- Instaladores/scripts de diagnóstico e documento mestre atualizado.
+
+VALIDAÇÕES ESTÁTICAS EXECUTADAS NESTA MONTAGEM
+- Estrutura de arquivos do projeto combinada a partir dos pacotes v16.2, v17 e Final 1.
+- Python analisado sintaticamente com ast.parse.
+- Arquivos XAML analisados como XML.
+- Os arquivos de documentação descrevem a versão Final 1 e o estado atual.
+- Verificação de integridade do ZIP após empacotamento.
+
+NÃO VALIDADO NESTE AMBIENTE
+- Clean/Rebuild real no Visual Studio com .NET Framework e Kinect SDK 1.8.
+- Execução integral da Final 1 no Kinect físico.
+- Precisão real dos gestos de contato em diferentes distâncias/ângulos.
+- Latência real média/percentis e efeito do modelo/worker no equipamento do usuário.
+
+IMPORTANTE
+A interface da linha v17 foi observada em execução nas capturas do usuário, mas isso não comprova que a Final 1 tenha sido compilada ou validada fisicamente. A Final 1 continua experimental. O projeto permanece em fase de correção de bugs, otimização e validação até que testes reproduzíveis demonstrem estabilidade.
